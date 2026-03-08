@@ -1,0 +1,55 @@
+# =============================================================================
+# /etc/meshcore-updater/config
+# Configuration for the MeshCore firmware auto-updater.
+# Copy this file to /etc/meshcore-updater/config and edit as needed.
+# =============================================================================
+
+# ---- REQUIRED ---------------------------------------------------------------
+
+# Hardware variant string used to match the correct firmware binary in a GitHub
+# release.  The updater performs a case-insensitive substring match against each
+# asset filename, so only the distinguishing part is needed.
+#
+# Common MeshCore hardware targets (check release assets for exact names):
+#   heltec_wifi_lora_32_v3      – Heltec WiFi LoRa 32 v3
+#   heltec_wifi_lora_32_v2      – Heltec WiFi LoRa 32 v2
+#   heltec_wireless_stick_lite  – Heltec Wireless Stick Lite
+#   tlora_v2_1_1p6              – TTGO T-Lora v2.1 1.6
+#   tlora_t3_s3                 – TTGO T3-S3
+#   rak4631                     – RAK4631 (nRF52 target, uses different flasher)
+#   nano_g2_ultra               – Nano G2 Ultra
+#
+HARDWARE_VARIANT="heltec_wifi_lora_32_v3"
+
+# ---- OPTIONAL ---------------------------------------------------------------
+
+# GitHub repository to check for firmware releases.
+# Format: owner/repo
+# Default: ripplebiz/MeshCore
+#GITHUB_REPO="ripplebiz/MeshCore"
+
+# USB serial port the MeshCore node is connected to.
+# Leave commented to auto-detect (first /dev/ttyUSB* or /dev/ttyACM* found).
+#SERIAL_PORT="/dev/ttyUSB0"
+
+# Baud rate for normal serial communication with the node (version query).
+# Default: 115200
+#SERIAL_BAUD="115200"
+
+# Baud rate used by esptool when flashing.  Higher values are faster but less
+# reliable over long USB cables.
+# Default: 460800
+#FLASH_BAUD="460800"
+
+# Flash start address for the combined firmware image.
+# Default: 0x0  (combined/merged binary that includes bootloader)
+# Use 0x10000 if you have a separate bootloader and are flashing only the app.
+#FLASH_ADDRESS="0x0"
+
+# Seconds to wait for network connectivity on boot before giving up.
+# Default: 60
+#NETWORK_WAIT=60
+
+# Path or name of esptool executable.
+# Default: esptool.py
+#ESPTOOL="esptool.py"
