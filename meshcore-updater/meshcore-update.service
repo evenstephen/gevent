@@ -1,0 +1,36 @@
+# =============================================================================
+# meshcore-update.service
+# Systemd unit that runs the MeshCore firmware updater once after boot,
+# after the network is online.
+#
+# Install:
+#   sudo cp meshcore-update.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable meshcore-update.service
+# =============================================================================
+
+[Unit]
+Description=MeshCore Repeater Firmware Auto-Updater
+Documentation=https://github.com/ripplebiz/MeshCore
+# Run after the network is fully online so GitHub API calls succeed
+After=network-online.target
+Wants=network-online.target
+# Don't start if we're in rescue/emergency mode
+ConditionPathExists=/etc/meshcore-updater/config
+
+[Service]
+Type=oneshot
+# Run as root so esptool can access /dev/ttyUSB* and write system state files
+User=root
+ExecStart=/usr/local/bin/meshcore-update.sh
+# Give the script up to 5 minutes to complete (download + flash can be slow)
+TimeoutStartSec=300
+# Log to the journal (also tee'd to /var/log/meshcore-updater.log by the script)
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=meshcore-update
+# Restart policy: do NOT restart automatically – we only want to run once per boot
+RemainAfterExit=no
+
+[Install]
+WantedBy=multi-user.target
